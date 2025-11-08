@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem;
+      }
+      .container {
+          background: white;
+          padding: 2rem;
+          border-radius: 10px;
+          box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+          width: 100%;
+          max-width: 600px;
+      }
+      h1 {
+          color: #333;
+          margin-bottom: 1rem;
+          font-size: 2rem;
+      }
+      .welcome {
+          color: #666;
+          margin-bottom: 2rem;
+          font-size: 1.1rem;
+      }
+      .card {
+          background: #f8f9fa;
+          padding: 1.5rem;
+          border-radius: 8px;
+          margin-bottom: 1rem;
+      }
+      .card h3 {
+          color: #333;
+          margin-bottom: 0.5rem;
+          font-size: 1.2rem;
+      }
+      .card p {
+          color: #666;
+          line-height: 1.6;
+      }
+      .button-group {
+          display: flex;
+          gap: 1rem;
+          margin-top: 2rem;
+      }
+      .btn {
+          flex: 1;
+          padding: 0.75rem;
+          border: none;
+          border-radius: 5px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: none;
+          text-align: center;
+          transition: transform 0.2s;
+      }
+      .btn:hover {
+          transform: translateY(-2px);
+      }
+      .btn-primary {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+      }
+      .btn-secondary {
+          background: #6c757d;
+          color: white;
+      }
+      .success-icon {
+          font-size: 3rem;
+          text-align: center;
+          margin-bottom: 1rem;
+      }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="success-icon">✅</div>
+  <h1>Dashboard</h1>
+  <p class="welcome">Welcome, <strong th:text="${username}">user</strong>! 🎉</p>
+
+  <div class="card">
+    <h3>✨ Authentication Successful</h3>
+    <p>You have successfully logged in and completed any required MFA verification.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔐 Custom MFA Implementation</h3>
+    <p>This demo uses a custom MFA filter that intercepts requests after authentication to check if two-factor authentication is required.</p>
+  </div>
+
+  <div class="card">
+    <h3>🛡️ Setup MFA</h3>
+    <p>Want to enable two-factor authentication? Click the button below to set up MFA for your account using Google Authenticator or any TOTP-compatible app.</p>
+  </div>
+
+  <div class="button-group">
+    <a href="/setup-mfa" class="btn btn-primary">Setup MFA</a>
+    <form th:action="@{/logout}" method="post" style="flex: 1;">
+      <button type="submit" class="btn btn-secondary" style="width: 100%;">Logout</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
